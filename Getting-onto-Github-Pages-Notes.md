@@ -12,9 +12,61 @@ _**How I got from local to launched on Github pages!**_
 5. In the vite.config.js file add this line before plugins: <code>[react()]</code>,
 <code>base: "/plant_site",</code>
 
-6. stage, commit, and push to GitHub. 
+6. stage, commit, and push to GitHub. Need to do in terminal (I've been doing it initially in vs code source control menu but it doesn't work without doing it in terminal.
 
-7. <code>npm run deploy</code>
+
+***
+
+Your local repository doesn't have a configured remote origin URL, which is required to deploy your React app to GitHub Pages. Here’s how you can fix this issue:
+
+1. **Initialize a Git repository (if not already done):**
+
+   If your project is not already a git repository, initialize it:
+
+   ```sh
+   git init
+   ```
+
+2. **Add your remote repository:**
+
+   You need to add the remote repository URL to your local git repository. Replace `<USERNAME>` with your GitHub username and `<REPO>` with your repository name.
+
+   ```sh
+   git remote add origin https://github.com/<USERNAME>/<REPO>.git
+   ```
+
+3. **Verify the remote URL:**
+
+   You can verify that the remote URL has been added correctly by running:
+
+   ```sh
+   git remote -v
+   ```
+
+   This should show something like:
+
+   ```sh
+   origin  https://github.com/<USERNAME>/<REPO>.git (fetch)
+   origin  https://github.com/<USERNAME>/<REPO>.git (push)
+   ```
+
+4. **Add, commit, and push your changes:**
+
+   Ensure that all your changes are committed and pushed to the repository:
+
+   ```sh
+   git add .
+   git commit -m "Initial commit"
+   git push -u origin main
+   ```
+
+   If you’re using a branch other than `main`, replace `main` with your branch name.
+
+
+***
+
+
+7. <code> npm run deploy </code>
 
 Troubleshooting:
 * maybe run <code>npm run build</code>
